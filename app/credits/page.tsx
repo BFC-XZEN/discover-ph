@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 import { PageNav } from "@/components/page-nav";
+import { SourcePassage } from "@/components/source-flag";
 import { getImageCredits, images, pageMeta, site } from "@/data/site-content";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -33,11 +34,11 @@ export default function CreditsPage() {
           <p className="eyebrow-pill">Source</p>
           <h2 className="display mt-3 text-3xl text-ocean">Writing source</h2>
           <span className="gold-rule mt-4 block" aria-hidden="true" />
-          <p className="source-highlight prose-narrow mt-4 text-ink">
+          <SourcePassage className="prose-narrow mt-4 text-ink">
             Destination essays and place portraits on this site are reproduced
             from Lonely Planet for an academic assignment. They are not original
             writing by the student author of Discover PH.
-          </p>
+          </SourcePassage>
           <p className="mt-4">
             <a
               href={site.sourceUrl}
@@ -49,8 +50,11 @@ export default function CreditsPage() {
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           </p>
-          <p className="source-highlight prose-narrow mt-4 text-sm text-ink">
+          <p className="prose-narrow mt-4 text-sm text-ink-soft">
             {site.academicNotice}
+          </p>
+          <p className="mt-6 text-sm font-semibold tracking-[0.12em] text-ocean uppercase">
+            {site.createdBy}
           </p>
         </section>
 

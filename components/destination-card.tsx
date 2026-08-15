@@ -2,6 +2,7 @@ import type { Destination } from "@/data/site-content";
 import { MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SourcePassage } from "@/components/source-flag";
 
 type DestinationCardProps = {
   destination: Destination;
@@ -39,12 +40,9 @@ export function DestinationCard({
           {destination.name}
         </h3>
         <span className="gold-rule mt-4 block" aria-hidden="true" />
-        <p className="source-highlight mt-5 text-[1.125rem] leading-[1.8] text-ink">
+        <SourcePassage className="mt-5 text-[1.125rem] leading-[1.8] text-ink">
           {destination.description}
-        </p>
-        <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
-          Source: Lonely Planet
-        </p>
+        </SourcePassage>
         {href ? (
           <span className="mt-5 text-sm font-bold tracking-wide text-coral">
             Open this place →

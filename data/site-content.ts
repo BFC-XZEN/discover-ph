@@ -36,6 +36,7 @@ export const site = {
   sourceUrl: "https://www.lonelyplanet.com/philippines/",
   academicNotice:
     "This website was produced for an academic project. Destination writing and selected essays are reproduced from Lonely Planet for educational use and are not original work by the student developer.",
+  createdBy: "Created by BENJAMEN FORD M. CEPE WEB DESIGN ACTIVITY",
 } as const;
 
 export const navItems: NavItem[] = [

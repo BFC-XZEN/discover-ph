@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Compass, Feather } from "lucide-react";
 import { CreditedImage } from "@/components/credited-image";
+import { SourcePassage } from "@/components/source-flag";
 import { homeContent, images, promo } from "@/data/site-content";
 
 export function Hero() {
@@ -33,12 +34,12 @@ export function Hero() {
         <h1 className="mt-5 max-w-4xl font-display text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl lg:text-7xl">
           {hero.heading}
         </h1>
-        <p className="mt-6 max-w-xl rounded-2xl border border-gold/25 bg-ocean/40 p-4 text-[1.08rem] leading-relaxed text-sand backdrop-blur-md sm:text-[1.15rem]">
+        <SourcePassage
+          tone="dark"
+          className="mt-6 max-w-xl text-[1.08rem] leading-relaxed sm:text-[1.15rem]"
+        >
           {hero.paragraph}
-        </p>
-        <p className="mt-3 text-xs font-semibold tracking-[0.16em] text-sand/80 uppercase">
-          Source: Lonely Planet
-        </p>
+        </SourcePassage>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href={hero.primaryCta.href}

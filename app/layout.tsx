@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: "Discover PH" }],
+  authors: [{ name: "BENJAMEN FORD M. CEPE" }],
   openGraph: {
     type: "website",
     locale: "en_PH",

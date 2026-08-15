@@ -73,10 +73,15 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-sand/80 sm:px-6">
-          © {new Date().getFullYear()} Discover PH · Academic project · Not affiliated
-          with Lonely Planet or the Department of Tourism
-        </p>
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+          <p className="text-sm text-sand/80">
+            © {new Date().getFullYear()} Discover PH · Academic project · Not affiliated
+            with Lonely Planet or the Department of Tourism
+          </p>
+          <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+            {site.createdBy}
+          </p>
+        </div>
       </div>
     </footer>
   );

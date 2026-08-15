@@ -1,6 +1,7 @@
 import { PageHero } from "@/components/page-hero";
 import { PageNav } from "@/components/page-nav";
 import { SectionHeading } from "@/components/section-heading";
+import { SourceFlag, SourcePassage } from "@/components/source-flag";
 import { aboutContent, images, pageMeta } from "@/data/site-content";
 import { createPageMetadata } from "@/lib/metadata";
 import {
@@ -85,18 +86,14 @@ export default function AboutPhPage() {
             <p className="mt-3 text-sm font-bold tracking-[0.14em] text-coral uppercase">
               {aboutContent.whyILove.byline}
             </p>
-            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
-              Source: Lonely Planet
-            </p>
             {aboutContent.whyILove.paragraphs.map((paragraph, index) => (
-              <p
+              <SourcePassage
                 key={paragraph.slice(0, 40)}
-                className={`source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink ${
-                  index === 0 ? "drop-cap" : ""
-                }`}
+                dropCap={index === 0}
+                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
-              </p>
+              </SourcePassage>
             ))}
             <blockquote className="relative mt-10 max-w-xl rounded-[1.6rem] border border-gold/40 bg-ocean px-8 py-8 text-paper">
               <span
@@ -126,19 +123,17 @@ export default function AboutPhPage() {
 
           <article id={aboutContent.tempestuous.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.tempestuous.heading} />
-            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
-              Source: Lonely Planet
-            </p>
             {aboutContent.tempestuous.paragraphs.map((paragraph) => (
-              <p
+              <SourcePassage
                 key={paragraph.slice(0, 40)}
-                className="source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
+                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
-              </p>
+              </SourcePassage>
             ))}
             <aside className="mt-8 max-w-xl rounded-[1.5rem] border border-gold/40 bg-sand p-6">
-              <p className="flex items-center gap-2 font-display text-2xl text-ocean">
+              <SourceFlag />
+              <p className="mt-3 flex items-center gap-2 font-display text-2xl text-ocean">
                 <CloudRain className="size-6 text-teal" aria-hidden="true" />
                 {aboutContent.tempestuous.advisory.title}
               </p>
@@ -152,16 +147,13 @@ export default function AboutPhPage() {
 
           <article id={aboutContent.cultural.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.cultural.heading} />
-            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
-              Source: Lonely Planet
-            </p>
             {aboutContent.cultural.paragraphs.map((paragraph) => (
-              <p
+              <SourcePassage
                 key={paragraph.slice(0, 40)}
-                className="source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
+                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
-              </p>
+              </SourcePassage>
             ))}
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {aboutContent.cultural.features.map((feature) => (
@@ -169,7 +161,8 @@ export default function AboutPhPage() {
                   key={feature.title}
                   className="rounded-[1.4rem] border border-ocean/10 border-t-4 border-t-gold bg-sand/70 p-5"
                 >
-                  <h3 className="font-display text-xl text-ocean">{feature.title}</h3>
+                  <SourceFlag />
+                  <h3 className="mt-3 font-display text-xl text-ocean">{feature.title}</h3>
                   <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">
                     {feature.text}
                   </p>
@@ -193,16 +186,13 @@ export default function AboutPhPage() {
 
           <article id={aboutContent.outdoors.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.outdoors.heading} />
-            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
-              Source: Lonely Planet
-            </p>
             {aboutContent.outdoors.paragraphs.map((paragraph) => (
-              <p
+              <SourcePassage
                 key={paragraph.slice(0, 40)}
-                className="source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
+                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
-              </p>
+              </SourcePassage>
             ))}
             <ul className="mt-8 flex flex-wrap gap-2">
               {aboutContent.outdoors.activities.map((activity, index) => {
