@@ -20,10 +20,9 @@ export default function PlacesPage() {
         objectPosition="center 45%"
       >
         <p className="mt-5 max-w-2xl rounded-2xl border border-gold/30 bg-ocean/40 p-4 text-[1.15rem] leading-relaxed text-sand backdrop-blur-md">
-          Fifteen destination portraits across Luzon, the Visayas, and
-          Mindanao. Filter by island group without leaving the page. Palawan
-          and Mindoro sit with Luzon, the official island grouping that also
-          includes MIMAROPA.
+          Fifteen destination portraits from Lonely Planet, shown in full.
+          Filter by island group without leaving the page. Palawan and Mindoro
+          sit with Luzon; Boracay sits with the Visayas.
         </p>
       </PageHero>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">

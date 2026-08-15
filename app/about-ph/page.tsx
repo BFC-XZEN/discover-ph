@@ -85,6 +85,9 @@ export default function AboutPhPage() {
             <p className="mt-3 text-sm font-bold tracking-[0.14em] text-coral uppercase">
               {aboutContent.whyILove.byline}
             </p>
+            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
+              Source: Lonely Planet
+            </p>
             {aboutContent.whyILove.paragraphs.map((paragraph, index) => (
               <p
                 key={paragraph.slice(0, 40)}
@@ -123,6 +126,9 @@ export default function AboutPhPage() {
 
           <article id={aboutContent.tempestuous.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.tempestuous.heading} />
+            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
+              Source: Lonely Planet
+            </p>
             {aboutContent.tempestuous.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
@@ -146,6 +152,9 @@ export default function AboutPhPage() {
 
           <article id={aboutContent.cultural.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.cultural.heading} />
+            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
+              Source: Lonely Planet
+            </p>
             {aboutContent.cultural.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
@@ -184,6 +193,9 @@ export default function AboutPhPage() {
 
           <article id={aboutContent.outdoors.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.outdoors.heading} />
+            <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
+              Source: Lonely Planet
+            </p>
             {aboutContent.outdoors.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}

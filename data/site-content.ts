@@ -354,28 +354,28 @@ export const homeContent = {
   },
   featuredHeading: "Featured places",
   featuredIntro:
-    "Six starting points for a first journey — from Palawan's seascape to the terraces of the Cordillera.",
+    "Six Lonely Planet portraits to start with — Palawan, Boracay, the Cordillera, Bohol, Manila, and Northern Mindanao. Each card carries the full source description.",
   memory: {
     eyebrow: "After the flight home",
     heading: "Why travelers remember the Philippines",
     intro:
-      "The islands stay with people for more than a beach photograph. What lingers is the mix of welcome, ritual, wild terrain, and the dare of getting there.",
+      "Four lines from the source essays — people, culture, nature, and adventure — in the wording Lonely Planet published.",
     cards: [
       {
         title: "People",
-        text: "Warmth is the country's unofficial itinerary: jeepney benches shared with strangers, names like Bing and Bong, and a chorus that can turn any evening into karaoke.",
+        text: "Welcoming, warm, and relentlessly upbeat, it is they who captivate and ultimately ensnare visitors.",
       },
       {
         title: "Culture",
-        text: "Fiestas, stone churches, and everyday English sit beside a distinctly Filipino sense of humor — a place shaped by Spain and America, yet entirely its own.",
+        text: "The country's overwhelming Catholicism, the result of 350 years of Spanish rule, is its most obvious enigma.",
       },
       {
         title: "Nature",
-        text: "Rice terraces, limestone lagoons, volcanoes, and tarsier country remind travelers that the archipelago is as green and geological as it is coastal.",
+        text: "There's an island to suit every taste, from marooned slicks of sand in the middle of the ocean to sprawling mega islands like Luzon and Mindanao.",
       },
       {
         title: "Adventure",
-        text: "From fickle surf to world-class diving, canyons, caves, and unofficial zipline fame, the Philippines keeps the pulse up once the hammock comes down.",
+        text: "From kayaking to kiteboarding to canyoning to spelunking, the Philippines can capably raise any adrenaline junkie's pulse.",
       },
     ],
   },
@@ -490,9 +490,9 @@ export const aboutContent = {
     advisory: {
       title: "Monsoon note",
       items: [
-        "Southwest monsoon peaks from July to September, especially in the west.",
-        "Travel east in those months unless a typhoon is forming.",
-        "Keep bookings flexible so you can follow clearer skies.",
+        "One, study the climate charts.",
+        "The western parts of the country get hammered by rain at the peak of the southwest monsoon (July to September), so go east during this time (unless there's a typhoon brewing).",
+        "Two, stay flexible. Dispense with advance bookings so you can migrate to fairer climes if need be.",
       ],
     },
   },
@@ -504,16 +504,16 @@ export const aboutContent = {
     ],
     features: [
       {
-        title: "Faith and fiesta",
-        text: "Catholic life, inherited from 350 years of Spanish rule, still shapes the calendar — from Sunday mass to town fiestas that take over entire streets.",
+        title: "Exuberant town fiestas",
+        text: "Vestiges of the Spanish era include exuberant town fiestas (festivals), unique Spanish-Filipino colonial architecture, and centuries-old stone churches.",
       },
       {
-        title: "Stone and wood",
-        text: "Spanish-Filipino colonial houses and centuries-old churches remain living architecture, not museum pieces, in towns from Vigan to Miagao.",
+        title: "Spain's colonial successor",
+        text: "Malls, fast-food chains, and widespread spoken English betray the influence of Spain's colonial successor, the Americans.",
       },
       {
-        title: "English in the everyday",
-        text: "Malls, fast food, and fluent English mark the American chapter — useful for travelers, and only one layer of a culture that is proudly Filipino.",
+        title: "Filipinos – and proud of it",
+        text: "The people are, simply, Filipinos – and proud of it. Welcoming, warm, and relentlessly upbeat, it is they who captivate and ultimately ensnare visitors.",
       },
     ],
   },
@@ -555,7 +555,7 @@ export const destinations: Destination[] = [
     region: "luzon",
     regionLabel: "Luzon",
     description:
-      "Manila's moniker, the \"Pearl of the Orient,\" couldn't be more apt – its cantankerous shell reveals its jewel only to those resolute enough to pry. No stranger to hardship, the city has endured every disaster both human and nature could throw at it, and yet today the chaotic metropolis thrives as a true Asian megacity.",
+      "Manila's moniker, the 'Pearl of the Orient,' couldn't be more apt – its cantankerous shell reveals its jewel only to those resolute enough to pry. No stranger to hardship, the city has endured every disaster both human and nature could throw at it, and yet today the chaotic metropolis thrives as a true Asian megacity.",
     image: images.manilaSkyline,
   },
   {

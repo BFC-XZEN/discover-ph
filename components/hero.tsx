@@ -36,6 +36,9 @@ export function Hero() {
         <p className="mt-6 max-w-xl rounded-2xl border border-gold/25 bg-ocean/40 p-4 text-[1.08rem] leading-relaxed text-sand backdrop-blur-md sm:text-[1.15rem]">
           {hero.paragraph}
         </p>
+        <p className="mt-3 text-xs font-semibold tracking-[0.16em] text-sand/80 uppercase">
+          Source: Lonely Planet
+        </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href={hero.primaryCta.href}

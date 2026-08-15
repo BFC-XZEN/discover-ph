@@ -54,8 +54,11 @@ export default function HomePage() {
             eyebrow={homeContent.islandsBeaches.eyebrow}
             heading={homeContent.islandsBeaches.heading}
           />
-          <p className="source-highlight prose-narrow mt-6 text-ink">
+          <p className="source-highlight prose-narrow mt-6 text-[1.125rem] leading-[1.8] text-ink">
             {homeContent.islandsBeaches.paragraph}
+          </p>
+          <p className="mt-3 text-xs font-semibold tracking-[0.16em] text-ink-soft uppercase">
+            Source: Lonely Planet
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-teal">
             <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-paper px-3 py-2">
@@ -95,7 +98,7 @@ export default function HomePage() {
             heading={homeContent.featuredHeading}
             description={homeContent.featuredIntro}
           />
-          <div className="stagger-cards mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="stagger-cards mt-10 grid gap-8">
             {featured.map((destination) => (
               <DestinationCard
                 key={destination.id}
@@ -136,7 +139,12 @@ export default function HomePage() {
                 <article key={reason.title} className="panel-isolate rounded-3xl border-t-4 border-t-gold p-6">
                   <Icon className="h-6 w-6 text-coral" aria-hidden="true" />
                   <h3 className="display mt-4 text-2xl text-ocean">{reason.title}</h3>
-                  <p className="mt-3 text-ink-soft">{reason.text}</p>
+                  <p className="source-highlight mt-3 text-[1.05rem] leading-relaxed text-ink">
+                    {reason.text}
+                  </p>
+                  <p className="mt-3 text-[0.7rem] font-semibold tracking-[0.16em] text-ink-soft uppercase">
+                    Source: Lonely Planet
+                  </p>
                 </article>
               );
             })}

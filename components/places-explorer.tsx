@@ -150,7 +150,7 @@ export function PlacesExplorer({ destinations }: PlacesExplorerProps) {
           </button>
         </div>
       ) : (
-        <ul className="stagger-cards mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="stagger-cards mt-8 grid grid-cols-1 gap-8">
           {visible.map((destination) => (
             <li key={destination.id} className="min-w-0">
               <DestinationCard destination={destination} />
