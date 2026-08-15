@@ -1,69 +1,182 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  Fish,
+  Landmark,
+  Mountain,
+  Sailboat,
+  Trees,
+  Users,
+  Waves,
+} from "lucide-react";
+import { CreditedImage } from "@/components/credited-image";
+import { DestinationCard } from "@/components/destination-card";
+import { Hero } from "@/components/hero";
+import { IslandGroups } from "@/components/island-groups";
+import { IslandMarquee } from "@/components/island-marquee";
+import { JourneyStarters } from "@/components/journey-starters";
+import { PageNav } from "@/components/page-nav";
+import { PhotoMosaic } from "@/components/photo-mosaic";
+import { SectionHeading } from "@/components/section-heading";
+import { createPageMetadata } from "@/lib/metadata";
+import {
+  getFeaturedDestinations,
+  homeContent,
+  images,
+  pageMeta,
+} from "@/data/site-content";
 
-export default function Home() {
+export const metadata: Metadata = createPageMetadata({
+  ...pageMeta.home,
+  path: "/",
+});
+
+const reasonIcons = {
+  People: Users,
+  Culture: Landmark,
+  Nature: Trees,
+  Adventure: Mountain,
+};
+
+export default function HomePage() {
+  const featured = getFeaturedDestinations();
+  const islandsImage = homeContent.islandsBeaches.image;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main id="main-content">
+      <Hero />
+      <IslandMarquee />
+
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <SectionHeading
+            eyebrow={homeContent.islandsBeaches.eyebrow}
+            heading={homeContent.islandsBeaches.heading}
+          />
+          <p className="prose-narrow mt-6 text-ink-soft">
+            {homeContent.islandsBeaches.paragraph}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-teal">
+            <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-2">
+              <Sailboat className="h-4 w-4" aria-hidden="true" />
+              Island-hopping
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-2">
+              <Fish className="h-4 w-4" aria-hidden="true" />
+              Diving waters
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-2">
+              <Waves className="h-4 w-4" aria-hidden="true" />
+              Deserted coastline
+            </span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+        <figure>
+          <CreditedImage
+            image={islandsImage}
+            className="image-frame aspect-[4/3] rounded-3xl"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+          />
+          <figcaption className="mt-3 text-sm text-ink-soft">
+            El Nido Bay, Palawan. Photo: {islandsImage.photographer},{" "}
+            {islandsImage.license}.
+          </figcaption>
+        </figure>
+      </section>
+
+      <IslandGroups />
+
+      <section className="bg-sand/70 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            eyebrow="Featured places"
+            heading={homeContent.featuredHeading}
+            description={homeContent.featuredIntro}
+          />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {featured.map((destination) => (
+              <DestinationCard
+                key={destination.id}
+                destination={destination}
+                featured
+                href={`/places?region=${destination.region}#${destination.id}`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PhotoMosaic />
+
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <SectionHeading
+          eyebrow={homeContent.memory.eyebrow}
+          heading={homeContent.memory.heading}
+          description={homeContent.memory.intro}
+        />
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <figure>
+            <CreditedImage
+              image={images.jeepney}
+              className="image-frame aspect-[4/5] rounded-3xl sm:aspect-[4/3] lg:aspect-[4/5]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              objectPosition="center"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <figcaption className="mt-3 text-sm text-ink-soft">
+              Manila jeepney. Photo: {images.jeepney.photographer},{" "}
+              {images.jeepney.license}.
+            </figcaption>
+          </figure>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {homeContent.memory.cards.map((reason) => {
+              const Icon = reasonIcons[reason.title as keyof typeof reasonIcons];
+              return (
+                <article key={reason.title} className="card-journal rounded-3xl p-6">
+                  <Icon className="h-6 w-6 text-coral" aria-hidden="true" />
+                  <h3 className="display mt-4 text-2xl text-ocean">{reason.title}</h3>
+                  <p className="mt-3 text-ink-soft">{reason.text}</p>
+                </article>
+              );
+            })}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <JourneyStarters />
+
+      <section className="relative overflow-hidden bg-ocean py-20 text-paper">
+        <div className="absolute inset-0 island-contour opacity-40" />
+        <div className="sun-burst pointer-events-none absolute top-10 right-8 hidden h-40 w-40 lg:block" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
+            Continue the journey
+          </p>
+          <h2 className="display mt-3 max-w-3xl text-4xl font-semibold sm:text-5xl">
+            {homeContent.closingCta.heading}
+          </h2>
+          <p className="mt-5 max-w-2xl text-paper/85">
+            {homeContent.closingCta.text}
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/about-ph"
+              className="btn-primary inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold"
+            >
+              Discover Our Story
+            </Link>
+            <Link
+              href="/places"
+              className="btn-secondary inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold"
+            >
+              Explore Places
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <PageNav currentHref="/" />
+      </div>
+    </main>
   );
 }
