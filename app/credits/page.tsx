@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
 import Image from "next/image";
-import { CreditedImage } from "@/components/credited-image";
+import { PageHero } from "@/components/page-hero";
 import { PageNav } from "@/components/page-nav";
 import { getImageCredits, images, pageMeta, site } from "@/data/site-content";
 import { createPageMetadata } from "@/lib/metadata";
@@ -16,29 +16,17 @@ export default function CreditsPage() {
 
   return (
     <main id="main-content" className="pb-16">
-      <header className="relative isolate overflow-hidden bg-ocean text-paper">
-        <CreditedImage
-          image={images.chocolateHills}
-          className="absolute inset-0 h-full min-h-[18rem] w-full"
-          sizes="100vw"
-          priority
-          kenBurns
-          objectPosition="center 40%"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-ocean/85 via-ocean/50 to-ocean/30" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 hero-copy">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-ocean/40 px-3 py-1 text-xs font-bold tracking-[0.28em] text-gold uppercase backdrop-blur-sm">
-            Attribution
-          </p>
-          <h1 className="display mt-5 max-w-3xl text-4xl font-semibold sm:text-6xl">
-            Credits
-          </h1>
-          <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-sand">
-            Writing, photography, and the academic purpose of this website are
-            recorded here so every source stays visible.
-          </p>
-        </div>
-      </header>
+      <PageHero
+        image={images.chocolateHills}
+        eyebrow="Attribution"
+        heading="Credits"
+        objectPosition="center 40%"
+      >
+        <p className="mt-5 max-w-2xl rounded-2xl border border-gold/30 bg-ocean/40 p-4 text-[1.15rem] leading-relaxed text-sand backdrop-blur-md">
+          Writing, photography, and the academic purpose of this website are
+          recorded here so every source stays visible.
+        </p>
+      </PageHero>
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6">
         <section className="panel-isolate p-6 sm:p-8">

@@ -29,7 +29,7 @@ export function JourneyStarters() {
                 <div className="relative aspect-[16/10]">
                   <CreditedImage
                     image={image}
-                    className="absolute inset-0 h-full w-full"
+                    fillParent
                     sizes="(min-width: 768px) 30vw, 100vw"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-bold tracking-[0.16em] text-ink uppercase">

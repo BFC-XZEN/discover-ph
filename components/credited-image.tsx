@@ -9,6 +9,7 @@ type CreditedImageProps = {
   objectPosition?: string;
   kenBurns?: boolean;
   quality?: number;
+  fillParent?: boolean;
 };
 
 export function CreditedImage({
@@ -19,9 +20,17 @@ export function CreditedImage({
   objectPosition = "center",
   kenBurns = false,
   quality = 85,
+  fillParent = false,
 }: CreditedImageProps) {
+  const fillsParent =
+    fillParent || className.split(/\s+/).includes("absolute");
+
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div
+      className={`overflow-hidden ${
+        fillParent ? "absolute inset-0 z-0" : fillsParent ? "z-0" : "relative"
+      } ${className}`}
+    >
       <Image
         src={image.src}
         alt={image.alt}

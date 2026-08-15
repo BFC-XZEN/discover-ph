@@ -8,19 +8,25 @@ export function Hero() {
   const heroImage = images.elNidoKarsts;
 
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-ocean text-paper">
+    <section className="relative isolate h-[100svh] min-h-[40rem] overflow-hidden bg-ocean text-paper">
       <CreditedImage
         image={heroImage}
-        className="absolute inset-0 h-full w-full"
+        fillParent
         sizes="100vw"
         priority
         kenBurns
         quality={90}
         objectPosition="center 35%"
       />
-      <div className="absolute inset-0 bg-linear-to-r from-ocean/80 via-ocean/28 to-transparent" />
-      <div className="absolute inset-0 bg-linear-to-t from-ocean/75 via-transparent to-ocean/15" />
-      <div className="hero-copy relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-4 pt-28 pb-12 sm:px-6 lg:justify-end lg:pb-16">
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-linear-to-r from-ocean/72 via-ocean/25 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-linear-to-t from-ocean/62 via-transparent to-ocean/10"
+        aria-hidden="true"
+      />
+      <div className="hero-copy relative z-10 mx-auto flex h-full min-h-[40rem] max-w-6xl flex-col justify-end px-4 pt-28 pb-12 sm:px-6 lg:pb-16">
         <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/45 bg-ocean/35 px-3 py-1 text-xs font-bold tracking-[0.28em] text-gold uppercase backdrop-blur-sm">
           {promo.welcome} · {hero.eyebrow}
         </p>

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 import { PageNav } from "@/components/page-nav";
 import { SectionHeading } from "@/components/section-heading";
 import { aboutContent, images, pageMeta } from "@/data/site-content";
@@ -40,32 +41,16 @@ const activityIcons = [
 export default function AboutPhPage() {
   return (
     <main id="main-content">
-      <header className="relative isolate overflow-hidden bg-ocean text-paper">
-        <Image
-          src={images.mayon.src}
-          alt={images.mayon.alt}
-          fill
-          priority
-          quality={85}
-          className="object-cover hero-kenburns"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-ocean/88 via-ocean/50 to-ocean/25" />
-        <div className="absolute inset-0 bg-linear-to-t from-ocean/70 via-transparent to-ocean/20" />
-        <div className="island-contour pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="sun-burst pointer-events-none absolute top-12 right-10 hidden h-40 w-40 lg:block" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 hero-copy">
-          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-ocean/40 px-3 py-1 text-xs font-bold tracking-[0.28em] text-gold uppercase backdrop-blur-sm">
-            Mabuhay · {aboutContent.hero.eyebrow}
-          </p>
-          <h1 className="mt-5 max-w-3xl font-display text-4xl sm:text-6xl">
-            {aboutContent.hero.heading}
-          </h1>
-          <p className="prose-measure mt-6 text-[1.15rem] leading-relaxed text-sand">
-            {aboutContent.hero.lede}
-          </p>
-        </div>
-      </header>
+      <PageHero
+        image={images.mayon}
+        eyebrow={`Mabuhay · ${aboutContent.hero.eyebrow}`}
+        heading={aboutContent.hero.heading}
+        objectPosition="center 35%"
+      >
+        <p className="mt-5 max-w-2xl rounded-2xl border border-gold/30 bg-ocean/40 p-4 text-[1.15rem] leading-relaxed text-sand backdrop-blur-md">
+          {aboutContent.hero.lede}
+        </p>
+      </PageHero>
 
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:py-16">
         <aside className="lg:sticky lg:top-36 lg:self-start">

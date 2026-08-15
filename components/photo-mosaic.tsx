@@ -27,7 +27,7 @@ export function PhotoMosaic() {
               >
                 <CreditedImage
                   image={image}
-                  className="absolute inset-0 h-full w-full"
+                  fillParent
                   sizes={featured ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ocean/90 to-transparent px-4 py-3 text-sm font-bold tracking-[0.14em] text-sand uppercase">
