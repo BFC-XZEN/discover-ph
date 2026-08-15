@@ -47,25 +47,26 @@ export default function HomePage() {
       <Hero />
       <IslandMarquee />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="band-sand py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <SectionHeading
             eyebrow={homeContent.islandsBeaches.eyebrow}
             heading={homeContent.islandsBeaches.heading}
           />
-          <p className="prose-narrow mt-6 text-ink-soft">
+          <p className="source-highlight prose-narrow mt-6 text-ink">
             {homeContent.islandsBeaches.paragraph}
           </p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold text-teal">
-            <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-paper px-3 py-2">
               <Sailboat className="h-4 w-4" aria-hidden="true" />
               Island-hopping
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-paper px-3 py-2">
               <Fish className="h-4 w-4" aria-hidden="true" />
               Diving waters
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-sand px-3 py-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-paper px-3 py-2">
               <Waves className="h-4 w-4" aria-hidden="true" />
               Deserted coastline
             </span>
@@ -78,22 +79,23 @@ export default function HomePage() {
             sizes="(min-width: 1024px) 40vw, 100vw"
           />
           <figcaption className="mt-3 text-sm text-ink-soft">
-            El Nido Bay, Palawan. Photo: {islandsImage.photographer},{" "}
+            El Nido, Palawan. Photo: {islandsImage.photographer},{" "}
             {islandsImage.license}.
           </figcaption>
         </figure>
+        </div>
       </section>
 
       <IslandGroups />
 
-      <section className="bg-sand/70 py-20">
+      <section className="band-sand py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             eyebrow="Featured places"
             heading={homeContent.featuredHeading}
             description={homeContent.featuredIntro}
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="stagger-cards mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {featured.map((destination) => (
               <DestinationCard
                 key={destination.id}
@@ -127,11 +129,11 @@ export default function HomePage() {
               {images.jeepney.license}.
             </figcaption>
           </figure>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 stagger-cards">
             {homeContent.memory.cards.map((reason) => {
               const Icon = reasonIcons[reason.title as keyof typeof reasonIcons];
               return (
-                <article key={reason.title} className="card-journal rounded-3xl p-6">
+                <article key={reason.title} className="panel-isolate rounded-3xl border-t-4 border-t-gold p-6">
                   <Icon className="h-6 w-6 text-coral" aria-hidden="true" />
                   <h3 className="display mt-4 text-2xl text-ocean">{reason.title}</h3>
                   <p className="mt-3 text-ink-soft">{reason.text}</p>
@@ -148,12 +150,13 @@ export default function HomePage() {
         <div className="absolute inset-0 island-contour opacity-40" />
         <div className="sun-burst pointer-events-none absolute top-10 right-8 hidden h-40 w-40 lg:block" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
+          <p className="eyebrow-pill bg-gold/20 text-gold">
             Continue the journey
           </p>
           <h2 className="display mt-3 max-w-3xl text-4xl font-semibold sm:text-5xl">
             {homeContent.closingCta.heading}
           </h2>
+          <span className="gold-rule mt-4 block" aria-hidden="true" />
           <p className="mt-5 max-w-2xl text-paper/85">
             {homeContent.closingCta.text}
           </p>

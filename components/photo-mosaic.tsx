@@ -5,13 +5,14 @@ export function PhotoMosaic() {
   return (
     <section className="bg-ocean py-16 text-paper sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-sm font-bold tracking-[0.22em] text-gold uppercase">
+        <p className="eyebrow-pill bg-gold/20 text-gold">
           A first glance
         </p>
-        <h2 className="mt-2 max-w-2xl font-display text-3xl sm:text-5xl">
+        <h2 className="mt-3 max-w-2xl font-display text-3xl sm:text-5xl">
           Coast, terrace, city, and lagoon — the country in five frames.
         </h2>
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
+        <span className="gold-rule mt-4 block" aria-hidden="true" />
+        <div className="stagger-cards mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
           {promo.mosaic.map((item, index) => {
             const image = images[item.imageKey];
             const featured = index === 0;

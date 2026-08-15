@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 const footerPhotos = [
-  images.elNidoBay,
-  images.boracaySunset,
+  images.elNidoLagoon,
+  images.boracayPalms,
   images.banaueTerraces,
-  images.camiguinWhiteIsland,
+  images.chocolateHills,
 ] as const;
 
 export function SiteFooter() {

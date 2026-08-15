@@ -5,22 +5,24 @@ import Link from "next/link";
 
 export function IslandGroups() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section className="py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-sm font-bold tracking-[0.22em] text-teal uppercase">
+          <p className="eyebrow-pill">
             Start anywhere
           </p>
-          <h2 className="mt-2 font-display text-3xl text-ocean sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl text-ocean sm:text-5xl">
             Three island groups. Endless first days.
           </h2>
+          <span className="gold-rule mt-4 block" aria-hidden="true" />
         </div>
         <p className="max-w-md text-[1.05rem] leading-relaxed text-ink-soft">
           Choose a map, then wander. Every card below opens real destinations with
           their full portraits.
         </p>
       </div>
-      <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+      <ul className="stagger-cards mt-10 grid gap-5 lg:grid-cols-3">
         {promo.groups.map((group) => {
           const image = images[group.imageKey];
           return (
@@ -58,6 +60,7 @@ export function IslandGroups() {
           );
         })}
       </ul>
+      </div>
     </section>
   );
 }

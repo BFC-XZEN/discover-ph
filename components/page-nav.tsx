@@ -14,12 +14,12 @@ export function PageNav({ currentHref }: PageNavProps) {
   return (
     <nav
       aria-label="Previous and next pages"
-      className="mt-16 grid gap-4 border-t border-ocean/10 pt-8 sm:grid-cols-2"
+      className="mt-16 grid gap-4 border-t-2 border-gold/30 pt-8 sm:grid-cols-2"
     >
       {previous ? (
         <Link
           href={previous.href}
-          className="group rounded-3xl border border-ocean/10 bg-sand/70 p-5 motion-safe:transition-colors hover:border-teal"
+          className="group panel-isolate rounded-3xl border-t-4 border-t-gold p-5 motion-safe:transition-colors hover:border-teal"
         >
           <p className="flex items-center gap-2 text-sm font-bold tracking-[0.16em] text-teal uppercase">
             <ArrowLeft className="size-4" aria-hidden="true" />
@@ -33,7 +33,7 @@ export function PageNav({ currentHref }: PageNavProps) {
       {next ? (
         <Link
           href={next.href}
-          className="group rounded-3xl border border-ocean/10 bg-sand/70 p-5 text-right motion-safe:transition-colors hover:border-teal"
+          className="group panel-isolate rounded-3xl border-t-4 border-t-gold p-5 text-right motion-safe:transition-colors hover:border-teal"
         >
           <p className="flex items-center justify-end gap-2 text-sm font-bold tracking-[0.16em] text-teal uppercase">
             Next

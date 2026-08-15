@@ -86,7 +86,7 @@ export function PlacesExplorer({ destinations }: PlacesExplorerProps) {
 
   return (
     <div>
-      <ul className="mb-10 grid gap-4 md:grid-cols-3">
+      <ul className="stagger-cards mb-10 grid gap-4 md:grid-cols-3">
         {promo.groups.map((group) => {
           const image = images[group.imageKey];
           const selected = filterValue === group.id;
@@ -123,10 +123,10 @@ export function PlacesExplorer({ destinations }: PlacesExplorerProps) {
           );
         })}
       </ul>
-      <div className="sticky top-[6.75rem] z-30 -mx-4 border-y border-ocean/10 bg-paper/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <div className="sticky top-[6.75rem] z-30 -mx-4 border-y-2 border-gold/35 bg-paper/95 px-4 py-3 shadow-[0_8px_24px_rgba(7,59,76,0.08)] backdrop-blur-md sm:-mx-6 sm:px-6">
         <DestinationFilter value={filterValue} onChange={handleFilter} counts={counts} />
       </div>
-      <p className="mt-5 text-sm font-semibold text-ink-soft" aria-live="polite">
+      <p className="mt-5 inline-flex rounded-full border border-teal/20 bg-sand px-3 py-1.5 text-sm font-semibold text-ink-soft" aria-live="polite">
         Showing {visible.length} {visible.length === 1 ? "destination" : "destinations"}
         {region === "all" || region === "unknown"
           ? ""
@@ -150,7 +150,7 @@ export function PlacesExplorer({ destinations }: PlacesExplorerProps) {
           </button>
         </div>
       ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="stagger-cards mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((destination) => (
             <li key={destination.id} className="min-w-0">
               <DestinationCard destination={destination} />

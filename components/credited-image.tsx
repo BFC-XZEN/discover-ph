@@ -7,6 +7,8 @@ type CreditedImageProps = {
   sizes?: string;
   priority?: boolean;
   objectPosition?: string;
+  kenBurns?: boolean;
+  quality?: number;
 };
 
 export function CreditedImage({
@@ -15,6 +17,8 @@ export function CreditedImage({
   sizes = "(min-width: 1024px) 50vw, 100vw",
   priority = false,
   objectPosition = "center",
+  kenBurns = false,
+  quality = 85,
 }: CreditedImageProps) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
@@ -24,7 +28,10 @@ export function CreditedImage({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.06]"
+        quality={quality}
+        className={`object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.06] ${
+          kenBurns ? "hero-kenburns" : ""
+        }`}
         style={{ objectPosition }}
       />
     </div>

@@ -22,10 +22,11 @@ export default function CreditsPage() {
           className="absolute inset-0 h-full min-h-[18rem] w-full"
           sizes="100vw"
           priority
+          kenBurns
           objectPosition="center 40%"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-ocean via-ocean/80 to-ocean/50" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="absolute inset-0 bg-linear-to-r from-ocean/85 via-ocean/50 to-ocean/30" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 hero-copy">
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-ocean/40 px-3 py-1 text-xs font-bold tracking-[0.28em] text-gold uppercase backdrop-blur-sm">
             Attribution
           </p>
@@ -40,9 +41,11 @@ export default function CreditsPage() {
       </header>
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6">
-        <section className="card-journal rounded-3xl p-6 sm:p-8">
-          <h2 className="display text-3xl text-ocean">Writing source</h2>
-          <p className="prose-narrow mt-4 text-ink-soft">
+        <section className="panel-isolate p-6 sm:p-8">
+          <p className="eyebrow-pill">Source</p>
+          <h2 className="display mt-3 text-3xl text-ocean">Writing source</h2>
+          <span className="gold-rule mt-4 block" aria-hidden="true" />
+          <p className="source-highlight prose-narrow mt-4 text-ink">
             Destination essays and place portraits on this site are reproduced
             from Lonely Planet for an academic assignment. They are not original
             writing by the student author of Discover PH.
@@ -58,18 +61,20 @@ export default function CreditsPage() {
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           </p>
-          <p className="prose-narrow mt-4 text-sm text-ink-soft">
+          <p className="source-highlight prose-narrow mt-4 text-sm text-ink">
             {site.academicNotice}
           </p>
         </section>
 
-        <section>
-          <h2 className="display text-3xl text-ocean">The photographs</h2>
+        <section className="panel-isolate p-6 sm:p-8">
+          <p className="eyebrow-pill">Gallery</p>
+          <h2 className="display mt-3 text-3xl text-ocean">The photographs</h2>
+          <span className="gold-rule mt-4 block" aria-hidden="true" />
           <p className="prose-narrow mt-3 text-ink-soft">
             A gallery of every photograph used on Discover PH, credited to the
             named photographers on Wikimedia Commons.
           </p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          <ul className="stagger-cards mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             {credits.map((image) => (
               <li key={image.id}>
                 <a
@@ -97,8 +102,10 @@ export default function CreditsPage() {
           </ul>
         </section>
 
-        <section>
-          <h2 className="display text-3xl text-ocean">Image credits</h2>
+        <section className="panel-isolate p-6 sm:p-8">
+          <p className="eyebrow-pill">Records</p>
+          <h2 className="display mt-3 text-3xl text-ocean">Image credits</h2>
+          <span className="gold-rule mt-4 block" aria-hidden="true" />
           <p className="prose-narrow mt-3 text-ink-soft">
             Photographs come from Wikimedia Commons under the licenses named
             below. Images may be resized by the site for responsive display.

@@ -4,7 +4,7 @@ export function IslandMarquee() {
   const names = [...promo.marquee, ...promo.marquee];
 
   return (
-    <div className="border-y border-ocean/10 bg-sand/80 py-3" aria-hidden="true">
+    <div className="border-y-2 border-gold/40 bg-sand py-3.5" aria-hidden="true">
       <div className="marquee">
         <div className="marquee-track">
           {names.map((name, index) => (

@@ -46,14 +46,15 @@ export default function AboutPhPage() {
           alt={images.mayon.alt}
           fill
           priority
-          className="object-cover"
+          quality={85}
+          className="object-cover hero-kenburns"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-ocean via-ocean/80 to-ocean/45" />
+        <div className="absolute inset-0 bg-linear-to-r from-ocean/88 via-ocean/50 to-ocean/25" />
         <div className="absolute inset-0 bg-linear-to-t from-ocean/70 via-transparent to-ocean/20" />
         <div className="island-contour pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="sun-burst pointer-events-none absolute top-12 right-10 hidden h-40 w-40 lg:block" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 hero-copy">
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-ocean/40 px-3 py-1 text-xs font-bold tracking-[0.28em] text-gold uppercase backdrop-blur-sm">
             Mabuhay · {aboutContent.hero.eyebrow}
           </p>
@@ -70,7 +71,7 @@ export default function AboutPhPage() {
         <aside className="lg:sticky lg:top-36 lg:self-start">
           <nav
             aria-label="On this page"
-            className="rounded-3xl border border-ocean/10 bg-sand/80 p-5"
+            className="rounded-3xl border border-gold/30 bg-sand p-5 shadow-[0_10px_30px_rgba(7,59,76,0.06)]"
           >
             <p className="text-xs font-bold tracking-[0.2em] text-teal uppercase">
               Contents
@@ -94,7 +95,7 @@ export default function AboutPhPage() {
         </aside>
 
         <div className="min-w-0 space-y-20">
-          <article id={aboutContent.whyILove.id} className="scroll-mt-36">
+          <article id={aboutContent.whyILove.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.whyILove.heading} />
             <p className="mt-3 text-sm font-bold tracking-[0.14em] text-coral uppercase">
               {aboutContent.whyILove.byline}
@@ -102,14 +103,14 @@ export default function AboutPhPage() {
             {aboutContent.whyILove.paragraphs.map((paragraph, index) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className={`prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink-soft ${
+                className={`source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink ${
                   index === 0 ? "drop-cap" : ""
                 }`}
               >
                 {paragraph}
               </p>
             ))}
-            <blockquote className="relative mt-10 max-w-xl rounded-[1.6rem] bg-ocean px-8 py-8 text-paper">
+            <blockquote className="relative mt-10 max-w-xl rounded-[1.6rem] border border-gold/40 bg-ocean px-8 py-8 text-paper">
               <span
                 className="absolute top-3 left-5 font-display text-6xl text-gold/50"
                 aria-hidden="true"
@@ -135,12 +136,12 @@ export default function AboutPhPage() {
             </figure>
           </article>
 
-          <article id={aboutContent.tempestuous.id} className="scroll-mt-36">
+          <article id={aboutContent.tempestuous.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.tempestuous.heading} />
             {aboutContent.tempestuous.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink-soft"
+                className="source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
               </p>
@@ -158,12 +159,12 @@ export default function AboutPhPage() {
             </aside>
           </article>
 
-          <article id={aboutContent.cultural.id} className="scroll-mt-36">
+          <article id={aboutContent.cultural.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.cultural.heading} />
             {aboutContent.cultural.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink-soft"
+                className="source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
               </p>
@@ -172,7 +173,7 @@ export default function AboutPhPage() {
               {aboutContent.cultural.features.map((feature) => (
                 <li
                   key={feature.title}
-                  className="rounded-[1.4rem] border border-ocean/10 bg-paper p-5"
+                  className="rounded-[1.4rem] border border-ocean/10 border-t-4 border-t-gold bg-sand/70 p-5"
                 >
                   <h3 className="font-display text-xl text-ocean">{feature.title}</h3>
                   <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">
@@ -196,12 +197,12 @@ export default function AboutPhPage() {
             </figure>
           </article>
 
-          <article id={aboutContent.outdoors.id} className="scroll-mt-36">
+          <article id={aboutContent.outdoors.id} className="panel-isolate scroll-mt-36 p-6 sm:p-8">
             <SectionHeading heading={aboutContent.outdoors.heading} />
             {aboutContent.outdoors.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 40)}
-                className="prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink-soft"
+                className="source-highlight prose-measure mt-6 text-[1.125rem] leading-relaxed text-ink"
               >
                 {paragraph}
               </p>
